@@ -11,5 +11,8 @@
         <entry name="mutedIcon" type="String">
             <default>microphone-sensitivity-muted</default>
         </entry>
+        <entry name="hideWhenUnused" type="Bool">
+            <default>false</default>
+        </entry>
     </group>
 </kcfg>
