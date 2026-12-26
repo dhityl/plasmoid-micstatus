@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dhityl@proton.me",
+                "Name": "dhityl"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Displays the active or muted status of the default microphone",
+        "Icon": "audio-input-microphone",
+        "Id": "dhityl.micstatus",
+        "License": "GPL-2.0+",
+        "Name": "Microphone Status",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
