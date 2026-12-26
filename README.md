@@ -6,14 +6,14 @@ Config allows for choosing custom icons and toggling icon display if mic is inac
 
 ## Usage
 
-For first installation
+For first installation, clone the repo then,
 ```
 kpackagetool6 --type Plasma/Applet --install plasmoid-micstatus/package
 ```
 
 Then just add it through `Add or Manage Widgets` in your panel.
 
-To update
+To update, `git pull` then,
 ```
 kpackagetool6 --type Plasma/Applet --upgrade plasmoid-micstatus/package
 ```
