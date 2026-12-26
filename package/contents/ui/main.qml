@@ -8,12 +8,19 @@ import org.kde.plasma.private.volume
 PlasmoidItem {
     id: root
 
+    // Tracks active recording streams (applications currently using a mic)
+    SourceOutputModel {
+        id: sourceOutputModel
+    }
+
     readonly property var source: PreferredDevice.source
     readonly property bool hasMic: source !== null && source !== undefined
     readonly property bool isMuted: hasMic && source.muted
+    readonly property bool isMicInUse: sourceOutputModel.count > 0
+    readonly property bool shouldShow: hasMic && (!Plasmoid.configuration.hideWhenUnused || isMicInUse)
 
-    // Hide the widget completely from the panel if no microphone is connected
-    Plasmoid.status: hasMic ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
+    // Hide the widget completely from the panel when no mic is connected or when unused (if enabled)
+    Plasmoid.status: shouldShow ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
 
     // Use the same icon view for both panel (compact) and plasmawindowed (full)
     preferredRepresentation: compactRepresentation
@@ -23,24 +30,25 @@ PlasmoidItem {
         if (!hasMic) return "No Microphone"
         return isMuted ? "Microphone Muted" : "Microphone Active"
     }
-    toolTipSubText: hasMic ? (source.description || "Default Input Device") : ""
-
-    onSourceChanged: console.warn("MicStatus | source:", source ? source.description : "none")
-    onIsMutedChanged: console.warn("MicStatus | muted:", isMuted)
+    toolTipSubText: {
+        if (!hasMic) return ""
+        const deviceName = source.description || "Default Input Device"
+        return isMicInUse ? deviceName + " (In Use)" : deviceName
+    }
 
     compactRepresentation: MouseArea {
         id: compactRoot
 
-        visible: root.hasMic
+        visible: root.shouldShow
         acceptedButtons: Qt.LeftButton
         hoverEnabled: true
 
-        implicitWidth: root.hasMic ? Kirigami.Units.iconSizes.medium : 0
-        implicitHeight: root.hasMic ? Kirigami.Units.iconSizes.medium : 0
-        Layout.minimumWidth: root.hasMic ? Kirigami.Units.iconSizes.small : 0
-        Layout.minimumHeight: root.hasMic ? Kirigami.Units.iconSizes.small : 0
-        Layout.preferredWidth: root.hasMic ? Kirigami.Units.iconSizes.medium : 0
-        Layout.preferredHeight: root.hasMic ? Kirigami.Units.iconSizes.medium : 0
+        implicitWidth: root.shouldShow ? Kirigami.Units.iconSizes.medium : 0
+        implicitHeight: root.shouldShow ? Kirigami.Units.iconSizes.medium : 0
+        Layout.minimumWidth: root.shouldShow ? Kirigami.Units.iconSizes.small : 0
+        Layout.minimumHeight: root.shouldShow ? Kirigami.Units.iconSizes.small : 0
+        Layout.preferredWidth: root.shouldShow ? Kirigami.Units.iconSizes.medium : 0
+        Layout.preferredHeight: root.shouldShow ? Kirigami.Units.iconSizes.medium : 0
 
         onClicked: {
             if (root.hasMic) {
