@@ -3,8 +3,6 @@ Just needed something simple to show if my mic is muted on my panel.
 
 Config allows for choosing custom icons and toggling icon display even if mic is inactive.
 
-Just kinda testing Gemini Neon.
-
 
 ## Installation
 
